@@ -46,5 +46,10 @@ variable "runner_api_url" {
 
 variable "runner_init_script_url" {
   type        = string
-  description = "URL of the runner bootstrap script the startup script fetches and runs."
+  description = "URL of the runner bootstrap script the startup script fetches and runs. A #sha256=<hex> fragment is checked against the downloaded file before it runs."
+
+  validation {
+    condition     = can(regex("^[^'#[:space:][:cntrl:]]+(#sha256=[a-f0-9]{64})?$", var.runner_init_script_url))
+    error_message = "runner_init_script_url must not contain quotes, whitespace, or control characters, and any #sha256= fragment must be a 64-character lowercase hex digest."
+  }
 }
