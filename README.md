@@ -109,7 +109,7 @@ Rendered config parameters are applied first and install-input parameters overri
 
 A private OTLP/HTTP load balancer on port 4318 is created by default when `runner_enabled = true`. Set `enable_telemetry_ingress = false` to opt out. Nuon's install telemetry setting must also be enabled for collection.
 
-Clients must be in the same region. The firewall accepts them from `telemetry_ingress_source_ranges` (`10.0.0.0/8` by default), which covers GKE Pods: their traffic keeps its Pod IP, and GKE assigns Pod ranges from `10.0.0.0/8` outside the stack subnets. To narrow it, set the variable to the cluster's Pod range; the stack subnets stay allowed. Set it too if your Pod range is outside `10.0.0.0/8`.
+Clients must be in the same region. `telemetry_ingress_source_ranges` defaults to `["10.0.0.0/8"]` to cover automatically assigned GKE Pod IPs. Set it to your cluster's Pod CIDRs to restrict access, or `[]` to add no client ranges. The existing `10.128.0.0/16` internal rule and Google health checks remain in effect.
 
 The endpoint uses plaintext HTTP without authentication, so any workload in an allowed range can send to it.
 

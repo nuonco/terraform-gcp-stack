@@ -108,12 +108,7 @@ variable "enable_telemetry_ingress" {
 variable "telemetry_ingress_source_ranges" {
   type        = list(string)
   default     = ["10.0.0.0/8"]
-  description = "CIDR ranges allowed to reach the runner's OTLP/HTTP port (4318), in addition to the stack subnets. Must cover the Pod range of any GKE cluster that sends telemetry; the default covers ranges GKE assigns automatically."
-
-  validation {
-    condition     = length(var.telemetry_ingress_source_ranges) > 0
-    error_message = "telemetry_ingress_source_ranges must not be empty: GCP treats a firewall rule without sources as open to all. Set enable_telemetry_ingress = false to disable telemetry ingress."
-  }
+  description = "Additional client CIDRs for TCP 4318 on the runner. The default covers automatically assigned GKE Pod ranges. Set to [] to allow only existing internal sources and Google health checks."
 }
 
 variable "runner_machine_type" {
