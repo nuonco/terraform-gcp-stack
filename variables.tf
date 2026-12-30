@@ -105,6 +105,12 @@ variable "enable_telemetry_ingress" {
   description = "Expose a private OTLP/HTTP endpoint on port 4318 for the runner Collector. Set to false to disable. Requires runner_enabled; does not enable the Collector itself."
 }
 
+variable "telemetry_ingress_source_ranges" {
+  type        = list(string)
+  default     = ["10.0.0.0/8"]
+  description = "Additional client CIDRs for TCP 4318 on the runner. The default covers automatically assigned GKE Pod ranges. Set to [] to allow only existing internal sources and Google health checks."
+}
+
 variable "runner_machine_type" {
   type        = string
   default     = ""
