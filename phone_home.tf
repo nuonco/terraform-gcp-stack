@@ -67,6 +67,7 @@ resource "stack_phone_home" "this" {
     module.runner,
     google_compute_forwarding_rule.telemetry,
     google_compute_firewall.telemetry_health_check,
+    google_compute_firewall.telemetry_ingress,
     google_service_account.runner,
     google_service_account.provision,
     google_service_account.maintenance,

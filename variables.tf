@@ -105,6 +105,17 @@ variable "enable_telemetry_ingress" {
   description = "Expose a private OTLP/HTTP endpoint on port 4318 for the runner Collector. Set to false to disable. Requires runner_enabled; does not enable the Collector itself."
 }
 
+variable "telemetry_ingress_source_ranges" {
+  type        = list(string)
+  default     = ["10.0.0.0/8"]
+  description = "CIDR ranges allowed to reach the runner's OTLP/HTTP port (4318), in addition to the stack subnets. Must cover the Pod range of any GKE cluster that sends telemetry; the default covers ranges GKE assigns automatically."
+
+  validation {
+    condition     = length(var.telemetry_ingress_source_ranges) > 0
+    error_message = "telemetry_ingress_source_ranges must not be empty: GCP treats a firewall rule without sources as open to all. Set enable_telemetry_ingress = false to disable telemetry ingress."
+  }
+}
+
 variable "runner_machine_type" {
   type        = string
   default     = ""
